@@ -1,0 +1,13 @@
+<html>
+<head>
+<script src="angular.min.js"></script>
+</head>
+<body>
+<div ng-app="" ng-init="amt=1;dis=1">
+product amount: <input type="number" ng-model="amt"><br>
+discount rate : <input type="number" ng-model="dis"></br>
+discount charge: {{res=amt * dis/100}}<br>
+net bill: {{ amt-res }}
+</div>
+</body>
+</html>
