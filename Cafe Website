@@ -1,0 +1,502 @@
+<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Cafe - Delicious Dining Experience</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 2;
+            color: solid black;
+            background-color: #383131;
+        }
+         text {
+            text-decoration: none;
+            color: solid black;
+        }
+        ul {
+            list-style: none;
+        }
+	
+	
+        header {
+            background-color: #8B4513; /* cyan theme for cafe */
+            color: white;
+            padding: 1;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 3rem;
+        }
+        .nav-links a {
+            color: white;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #FFD700; /* Gold hover */
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://google.com/1920x800?text=Food+Cafe+Hero') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px; /* Account for fixed header */
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            background-color: #8B4513;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: red;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+        h2 {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 3rem;
+            color: solid black;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+            text-align: center;
+        }
+        .about p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Menu Section */
+        .menu {
+            background-color:pink;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .menu-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 9px;
+            margin-bottom: 1rem;
+        }
+        .menu-item h3 {
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+        .price {
+            font-size: 1.5rem;
+            color: #8B4513;
+            font-weight: bold;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background-color: pink;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .contact-item {
+            flex: 1;
+            max-width: 300px;
+            margin: 1rem;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        input, textarea {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #8B4513;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-links a {
+            margin: 0 1rem;
+            font-size: 1.6rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #8B4513;
+                display: none;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    \
+    <header>
+        <nav>
+            <div class="logo">Food Cafe</div><br>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+           <h1 style="color: #FF0000;">Welcome To Vansh Cafe </h1>
+           <p> He hopped into the car, directing her to the small Cafe a few miles down the road. The cafe serves a variety of breakfast foods as well as lunch. The cafe manager knew how to steward the staff to give good service. </p>
+            <button class="btn" onclick="document.getElementById('menu').scrollIntoView(1);">View Menu</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+       <h3> <p>Food Cafe has been a beloved neighborhood spot for over 10 years. We specialize in fresh, locally sourced ingredients to create mouthwatering dishes that bring people together. Our passionate team of chefs crafts every meal with love and attention to detail.</p></h3>
+       <h3 <p>Whether you're grabbing a quick coffee or enjoying a full dinner, Food Cafe offers a warm welcome and exceptional service. Join us for breakfast, lunch, or dinner – we're open daily!</p></h3>
+       <h3 <p>Our commitment to sustainability means we use eco-friendly practices, from composting food waste to sourcing organic produce. Taste the difference quality makes.</p>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <h2>Our Menu</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="1.jpg" alt="Classic Burger">
+                <h3>Mumbai Burger</h3>
+                <p>Juicy beef patty with fresh lettuce, tomato, and our signature sauce on a toasted bun.</p>
+                <div class="price">INR 59</div>
+	 <button type="Buynow" class="btn">BUYNOW</button>
+
+            </div>
+            <div class="menu-item">
+                <img src="2.jpg" alt="Mumbai Salad">
+                <h3>Mumbai Salad</h3>
+                <p>Crisp romaine lettuce tossed with creamy dressing, parmesan cheese, and crunchy croutons.</p>
+                <div class="price">INR 149</div>
+	 <button type="Buynow" class="btn">BUYNOW</button>
+
+            </div>
+            <div class="menu-item">
+                <img src="3.jpg" alt="Margherita Pizza">
+                <h3>Cheese Burst Pizza</h3>
+                <p>Fresh mozzarella, Ripe tomatoes, and basil Best Famous on a thin crust.  Ripe onion</p>
+                <div class="price">INR 299</div>
+	 <button type="Buynow" class="btn">BUYNOW</button>
+
+            </div>
+            <div class="menu-item">
+                <img src="5.jpg" alt="Garlic Bread">
+                <h3>Garlic Bread </h3>
+                <p>Tender salmon fillet grilled to perfection, served with lemon herb sauce and veggies.</p>
+                <div class="price">INR 399</div>
+	 <button type="Buynow" class="btn">BUYNOW</button>
+
+            </div>
+            <div class="menu-item">
+                <img src="6.jpg" alt="Chocolate Vanilla Cake">
+                <h3>Chocolate Vanilla Cake</h3>
+                <p>Warm cake with a gooey chocolate center, topped with vanilla ice cream. Brazil Famous Ice Cream</p>
+                <div class="price">INR 599</div>
+	 <button type="Buynow" class="btn">BUYNOW</button>
+
+            </div>
+            <div class="menu-item">
+                <img src="7.jpg" alt="White Seuce Pasta">
+                <h3>White Seuce Pasta</h3>
+                <p>Handmade pasta with marinara sauce and fresh herbs. Indian Best Famous Pasta</p>
+                <div class="price">INR 299</div>
+	 <button type="Buynow" class="btn">BUYNOW</button>
+
+	 </div>
+            <div class="menu-item">
+                <img src="3.jpg" alt="Margherita Pizza">
+                <h3>Cheese Burst Pizza</h3>
+                <p>Fresh mozzarella, Ripe tomatoes, and basil Best Famous on a thin crust.  Ripe onion</p>
+                <div class="price">INR 299</div>
+	 <button type="Buynow" class="btn">BUYNOW</button>
+
+            </div>
+
+
+            <div class="menu-item">
+                <img src="5.jpg" alt="Garlic Bread">
+                <h3>Garlic Bread </h3>
+                <p>Tender salmon fillet grilled to perfection, served with lemon herb sauce and veggies.</p>
+                <div class="price">INR 399</div>
+	 <button type="Buynow" class="btn">BUYNOW</button>
+
+            </div>
+            <div class="menu-item">
+                <img src="6.jpg" alt="Chocolate Vanilla Cake">
+                <h3>Chocolate Vanilla Cake</h3>
+                <p>Warm cake with a gooey chocolate center, topped with vanilla ice cream. Brazil Famous Ice Cream</p>
+                <div class="price">INR 599</div>
+	 <button type="Buynow" class="btn">BUYNOW</button>
+    
+            </div>
+ </div>
+<br>
+            <div class="menu-item">
+                <img src="2.jpg" alt="Mumbai Salad">
+                <h3>Mumbai Salad</h3>
+                <p>Crisp romaine lettuce tossed with creamy dressing, parmesan cheese, and crunchy croutons.</p>
+                <div class="price">INR 149</div>
+	 <button type="addtocart" class="btn">Add to Cart</button>
+
+            </div>
+          
+
+
+        <p style="text-align: center; margin-top: 2rem; font-size: 1.1rem;">Vegetarian, Vegan, and Gluten-free options available upon request. Prices subject to change.</p>
+    </section>  <div class="menu-item">
+                <img src="3.jpg" alt="Margherita Pizza">
+                <h3>Cheese Burst Pizza</h3>
+                <p>Fresh mozzarella, Ripe tomatoes, and basil Best Famous on a thin crust.  Ripe onion</p>
+                <div class="price">INR 299</div>
+	 <button type="addtocart" class="btn">Add to Cart</button>
+
+            </div>
+            <div class="menu-item">
+                <img src="5.jpg" alt="Garlic Bread">
+                <h3>Garlic Bread </h3>
+                <p>Tender salmon fillet grilled to perfection, served with lemon herb sauce and veggies.</p>
+                <div class="price">INR 399</div>
+	  <button type="addtocart" class="btn">Add to Cart</button>
+
+            </div>
+        </div>
+	
+	  <div class="menu-item">
+                <img src="3.jpg" alt="Margherita Pizza">
+                <h3>Cheese Burst Pizza</h3>
+                <p>Fresh mozzarella, Ripe tomatoes, and basil Best Famous on a thin crust.  Ripe onion</p>
+                <div class="price">INR 299</div>
+	 <button type="addtocart" class="btn">Add to Cart</button>
+
+            </div>
+
+
+    <!--Gallery Section-->
+    <section id="gallery" class="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+            <img src="1.jpg" alt="Cafe Interior">
+            <img src="2.jpg" alt="Delicious Plates">
+            <img src="3.jpg" alt="Cozy Seating">
+            <img src="5.jpg" alt="Outdoor Patio">
+            <img src="6.jpg" alt="Barista at Work">
+            <img src="7.jpg" alt="Happy Customers">
+		  <img src="2.jpg" alt="Happy Customers">
+	  <img src="1.jpg" alt="Happy Customers">
+	<img src="1.jpg" alt="Cafe Interior">
+            <img src="2.jpg" alt="Delicious Plates">
+            <img src="3.jpg" alt="Cozy Seating">
+	<img src="6.jpg" alt="Barista at Work">
+
+        </div>
+    </section>
+
+	 <section id="order" class="order">
+        <h2>Place Your Order</h2>
+        <div class="cart">
+            <h3>Your Cart</h3>
+            <div id="cart-items"></div>
+            <div class="total">Total: INR<span id="total"> 00.0 </span></div>
+
+        </div>
+        <form id="order-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" required>
+            <label for="address">Delivery Address:</label>
+            <textarea id="address" required></textarea>
+            <button type="submit" class="btn">Submit Order</button>
+        </form>
+    </section>
+
+
+
+    <!--Contact Section-->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>Address</h3>
+                <p>Singhola, New Delhi 110040 Narela</p>
+            </div>
+            <div class="contact-item">
+                <h3>Phone</h3>
+                <p>(555) 123-4567</p>
+            </div>
+            <div class="contact-item">
+                <h3>Hours</h3>
+                <p>Mon-Fri: 7AM - 10PM<br>Sat-Sun: 8AM - 11PM</p>
+            </div>
+        </div>
+		
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="tel" placeholder="Your Phone">
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+        <p style="margin-top: 2rem; font-size: 0.9rem;">We respond to all inquiries within 24 hours.</p>
+    </section>
+
+    <!--Footer-->
+    <footer>
+        <p>&Copyright; 2025 Food Cafe. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#facebook">Facebook</a>
+            <a href="#instagram">Instagram</a>
+            <a href="#twitter">Twitter</a>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form submission handler ()
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We\'ll get back to you soon.');
+        });
+
+        // Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle (basic, expand if needed)
+        // For full mobile nav, add a hamburger button in HTML and toggle class.
+    </script>
+</body>
+</html>
